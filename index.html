@@ -3,8 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Portfolio — Game Developer</title>
-  <meta name="description" content="Portfolio của một Game Developer đang tìm kiếm cơ hội thực tập. Chuyên Unity, C#, và game systems." />
+  <title>Nguyễn Lâm Gia Bảo — Game Developer (Unity)</title>
+  <meta name="description" content="Portfolio của Nguyễn Lâm Gia Bảo — sinh viên năm cuối CNTT đang tìm thực tập Game Developer. Unity, C#, gameplay systems, multiplayer và kiểm thử." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Nguyễn Lâm Gia Bảo — Game Developer (Unity)" />
+  <meta property="og:description" content="Gameplay, hệ thống và kiểm thử cho game Unity. Xem các dự án và case study." />
+  <meta property="og:image" content="https://nguyenlamgiabao.github.io/Portfolio/images/Frenzy-gameplay.png" />
+  <meta name="twitter:card" content="summary_large_image" />
  <link rel="icon" type="image/png" href="images/B.png">
 
   <!-- Áp theme (sáng/tối/tự động) trước khi trang vẽ, tránh nháy sai màu -->
@@ -24,10 +29,10 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
 
-  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js"></script>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.css" />
 
-  <link rel="stylesheet" href="style.css?v=08302026-2" />
+  <link rel="stylesheet" href="style.css?v=10302026-2" />
 </head>
 <body>
 
@@ -42,10 +47,10 @@
 
       <!-- Desktop nav links -->
       <ul class="nav-links">
-        <li><a href="#about">About</a></li>
-        <li><a href="#skills">Skills</a></li>
-        <li><a href="#projects">Projects</a></li>
-        <li><a href="#contact">Contact</a></li>
+        <li><a href="#about">Giới thiệu</a></li>
+        <li><a href="#skills">Kỹ năng</a></li>
+        <li><a href="#projects">Dự án</a></li>
+        <li><a href="#contact">Liên hệ</a></li>
       </ul>
 
       <div class="nav-actions">
@@ -74,10 +79,10 @@
     <!-- Mobile menu -->
     <div class="nav-mobile" id="mobileMenu">
       <ul>
-        <li><a href="#about" class="mobile-link">About</a></li>
-        <li><a href="#skills" class="mobile-link">Skills</a></li>
-        <li><a href="#projects" class="mobile-link">Projects</a></li>
-        <li><a href="#contact" class="mobile-link">Contact</a></li>
+        <li><a href="#about" class="mobile-link">Giới thiệu</a></li>
+        <li><a href="#skills" class="mobile-link">Kỹ năng</a></li>
+        <li><a href="#projects" class="mobile-link">Dự án</a></li>
+        <li><a href="#contact" class="mobile-link">Liên hệ</a></li>
       </ul>
     </div>
   </header>
@@ -87,53 +92,44 @@
        HERO SECTION
   ═══════════════════════════════ -->
   <section id="hero" class="hero">
-    <!-- Subtle grid background -->
     <div class="hero-grid" aria-hidden="true"></div>
 
-    <div class="container hero-content">
+    <div class="container hero-split">
 
-      <!-- Avatar -->
-      <div class="hero-avatar fade-up">
-        <img
-          src="images/avatar2.jpg"
-          alt="Ảnh đại diện"
-          width="120"
-          height="120"
-        />
+      <div class="hero-copy">
+        <div class="hero-intro fade-up">
+          <img class="hero-avatar-sm" src="images/avatar2.jpg" alt="Ảnh đại diện của Gia Bảo" width="64" height="64" />
+          <p class="hero-tag"><span class="tag-dot"></span> Đang tìm cơ hội thực tập</p>
+        </div>
+
+        <h1 class="hero-title fade-up delay-1">Gia Bảo</h1>
+
+        <p class="hero-role fade-up delay-2">Game Developer · Unity / C#</p>
+
+        <p class="hero-bio fade-up delay-3">
+          Sinh viên năm cuối CNTT. Tôi viết gameplay và hệ thống cho game Unity — từ ý tưởng đến bản chơi được, kèm kiểm thử.
+          Gần nhất là <a href="#project-frenzy">Frenzy</a>: game sinh tồn theo đợt tôi lập trình toàn bộ,
+          tự kiểm thử với 68 test case thủ công và 34 test tự động.
+        </p>
+
+        <div class="hero-ctas fade-up delay-4">
+          <a href="#projects" class="btn btn-primary">Xem dự án</a>
+          <a href="https://github.com/nguyenlamgiabao" target="_blank" rel="noopener" class="btn btn-outline">GitHub ↗</a>
+          <a href="#contact" class="btn btn-ghost">Liên hệ</a>
+        </div>
       </div>
 
-      <!-- Main text -->
-      <p class="hero-tag fade-up delay-1">
-        <span class="tag-dot"></span> Available for internship
-      </p>
-
-      <h1 class="hero-title fade-up delay-2">
-        Portfolio
-      </h1>
-
-      <p class="hero-role fade-up delay-3">
-        Game Developer
-      </p>
-
-      <p class="hero-bio fade-up delay-4">
-        Tôi học nhanh, tự học mạnh — và tôi thích xây gameplay từ đầu.<br class="hide-mobile"/>
-        Thứ tôi tìm kiếm không phải chỉ là một vị trí thực tập,<br class="hide-mobile"/>
-        mà là nơi tôi có thể đóng góp thực sự.
-      </p>
-
-      <!-- CTAs -->
-      <div class="hero-ctas fade-up delay-5">
-        <a href="#projects" class="btn btn-primary">View Projects</a>
-        <!-- https://github.com/nguyenlamgiabao -->
-        <a href="https://github.com/nguyenlamgiabao" target="_blank" rel="noopener" class="btn btn-outline">
-          GitHub ↗
+      <!-- Khi có video gameplay ngắn (5–10 giây, không tiếng): thay <img> bằng
+           <video src="images/frenzy-loop.webm" poster="images/Frenzy-gameplay.png" autoplay muted loop playsinline></video> -->
+      <figure class="hero-showcase fade-up delay-3">
+        <a href="#project-frenzy" aria-label="Xem dự án Frenzy">
+          <img src="images/Frenzy-gameplay.png" alt="Ảnh chơi game Frenzy" width="800" height="500" />
         </a>
-        <a href="#contact" class="btn btn-ghost">Contact</a>
-      </div>
+        <figcaption>Frenzy · game sinh tồn theo đợt (Unity)</figcaption>
+      </figure>
 
     </div>
 
-    <!-- Scroll indicator -->
     <div class="hero-scroll" aria-hidden="true">
       <div class="scroll-line"></div>
     </div>
@@ -147,8 +143,8 @@
     <div class="container">
 
       <div class="section-header fade-up">
-        <span class="section-label">About</span>
-        <h2 class="section-title">About Me</h2>
+        <span class="section-label">Giới thiệu</span>
+        <h2 class="section-title">Về tôi</h2>
       </div>
 
       <div class="about-grid">
@@ -170,35 +166,23 @@
           </p>
         </div>
 
-        <!-- Highlights -->
-        <div class="about-highlights fade-up delay-2">
-          <div class="highlight-card">
-            <span class="highlight-icon"><i data-lucide="zap"></i></span>
-            <div>
-              <h4>Học nhanh</h4>
-              <p>Có thể onboard công nghệ / framework mới trong thời gian ngắn.</p>
-            </div>
+        <!-- Số liệu -->
+        <div class="stat-grid fade-up delay-2">
+          <div class="stat-card">
+            <span class="stat-num">6</span>
+            <p>dự án Unity, 4 trong số đó làm theo nhóm (2–4 người)</p>
           </div>
-          <div class="highlight-card">
-            <span class="highlight-icon"><i data-lucide="bug-off"></i></span>
-            <div>
-              <h4>Tự học & fix bug</h4>
-              <p>Quen với việc debug độc lập, đọc docs, và tìm giải pháp từ gốc rễ.</p>
-            </div>
+          <div class="stat-card">
+            <span class="stat-num">102</span>
+            <p>test case cho Frenzy: 68 thủ công + 34 tự động, báo cáo theo chuẩn IEEE 829</p>
           </div>
-          <div class="highlight-card">
-            <span class="highlight-icon"><i data-lucide="gamepad-2"></i></span>
-            <div>
-              <h4>Game & AI systems</h4>
-              <p>Đam mê xây dựng gameplay mechanics, AI behavior, và game architecture.</p>
-            </div>
+          <div class="stat-card">
+            <span class="stat-num">3</span>
+            <p>dự án áp dụng Object Pooling để tái sử dụng đối tượng</p>
           </div>
-          <div class="highlight-card">
-            <span class="highlight-icon"><i data-lucide="users"></i></span>
-            <div>
-              <h4>Teamwork</h4>
-              <p>Có kinh nghiệm làm dự án nhóm, phối hợp với designer và dev khác.</p>
-            </div>
+          <div class="stat-card">
+            <span class="stat-num">2</span>
+            <p>người chơi online cùng một phòng qua Photon Fusion 2 (Need a hand?)</p>
           </div>
         </div>
 
@@ -214,8 +198,8 @@
     <div class="container">
 
       <div class="section-header fade-up">
-        <span class="section-label">Skills</span>
-        <h2 class="section-title">Tech Stack</h2>
+        <span class="section-label">Kỹ năng</span>
+        <h2 class="section-title">Công cụ tôi dùng</h2>
       </div>
 
       <div class="skills-groups fade-up delay-1">
@@ -278,21 +262,17 @@
     <div class="container">
 
       <div class="section-header fade-up">
-        <span class="section-label">Projects</span>
-        <h2 class="section-title">Projects</h2>
+        <span class="section-label">Dự án</span>
+        <h2 class="section-title">Những thứ tôi đã làm</h2>
         <p class="section-subtitle">Những dự án tôi đã thực hiện — từ một mình đến cùng đội nhóm.</p>
       </div>
 
       <div class="projects-grid">
 
-        <!-- ─── PROJECT 1: FEATURED (Handy Master — Group Project) ─── -->
-        <article class="project-card project-featured fade-up">
+        <article class="project-card project-featured fade-up" style="--project-accent: var(--tag-teal)">
           <div class="project-image">
             <div class="swiper mySwiper">
-              <div class="swiper-wrapper">
-                <div class="swiper-slide"><img src="images/minijam1.png" alt="Handy Master - menu"></div>
-                <div class="swiper-slide"><img src="images/minijam2.png" alt="Handy Master - nhận diện cử chỉ tay"></div>
-              </div>
+              <div class="swiper-wrapper"><div class="swiper-slide"><img src="images/minijam1.png" alt="Handy Master - menu" loading="lazy"></div><div class="swiper-slide"><img src="images/minijam2.png" alt="Handy Master - nhận diện cử chỉ tay" loading="lazy"></div></div>
               <div class="swiper-button-next"></div>
               <div class="swiper-button-prev"></div>
             </div>
@@ -303,16 +283,22 @@
               <span class="project-type">Hand-Tracking App · Dự án nhóm (4 người)</span>
               <span class="project-year">2026</span>
             </div>
-
             <h3 class="project-title">Handy Master</h3>
-
-            <p class="project-desc">
-              Trước đây có tên <em>Sign Learn</em> — ứng dụng học ngôn ngữ ký hiệu dùng MediaPipe Hand Tracking, huấn luyện nhận diện cử chỉ bằng dữ liệu tay do chính nhóm tự thu thập. Người học xem video bài học rồi làm lại cử chỉ để hệ thống chấm và cho qua màn, kèm các tình huống thực hành như bán hàng và khám bệnh để ôn từ vựng trong ngữ cảnh thực tế.
-            </p>
-            <p class="project-desc">
-              Từ nền tảng nhận diện tay đó, nhóm mở rộng thêm các mini-game điều khiển bằng cử chỉ (đua xe, giữ thăng bằng, đập chuột, chém hoa quả) — ba game đầu đều là ý tưởng do tôi đề xuất. Tôi trực tiếp code toàn bộ game đua xe (sinh làn đường và vật cản, ba vùng địa hình đồng bằng / sa mạc / tuyết, dùng Object Pooling để tái sử dụng bản đồ), phần cơ chế nâng tấm phẳng bằng hai tay trong game giữ thăng bằng, và hệ thống điểm / số mạng cho game đập chuột — sau đó được tái dùng sang các mini-game khác. Ngoài ra tôi tham gia một phần nhỏ trong module nhận diện cử chỉ chính và làm UI cơ bản.
-            </p>
-            <div class="project-stack">
+            <p class="project-hook">Ứng dụng học ngôn ngữ ký hiệu bằng nhận diện cử chỉ tay (MediaPipe), trước đây tên Sign Learn.</p>
+            <ul class="project-points"><li>Tôi code toàn bộ game đua xe: sinh làn đường và vật cản, ba vùng địa hình, dùng Object Pooling để tái sử dụng bản đồ.</li><li>Làm cơ chế nâng tấm phẳng bằng hai tay (game giữ thăng bằng) và hệ thống điểm / số mạng (game đập chuột), sau đó được tái dùng cho các mini-game khác.</li><li>Đề xuất ý tưởng cho ba mini-game đầu; tham gia một phần module nhận diện cử chỉ và làm UI cơ bản.</li></ul>
+            <div class="project-stack"><span class="stack-tag">Unity</span><span class="stack-tag">C#</span><span class="stack-tag">MediaPipe</span><span class="stack-tag">Object Pooling</span></div>
+            <div class="project-role"><span class="mono">Vai trò:</span> Unity Developer — Gesture Recognition &amp; Mini-games</div>
+            <div class="project-links">
+              <a href="https://github.com/nguyenlamgiabao/Portfolio/releases/download/lastest/HandyMaster.rar" target="_blank" rel="noopener" class="btn btn-primary">
+                Tải bản demo ↗
+              </a>
+            </div>
+            <details class="project-more">
+              <summary>Xem chi tiết</summary>
+              <div class="project-more-body">
+                <p class="project-desc">Trước đây có tên <em>Sign Learn</em> — ứng dụng học ngôn ngữ ký hiệu dùng MediaPipe Hand Tracking, huấn luyện nhận diện cử chỉ bằng dữ liệu tay do chính nhóm tự thu thập. Người học xem video bài học rồi làm lại cử chỉ để hệ thống chấm và cho qua màn, kèm các tình huống thực hành như bán hàng và khám bệnh để ôn từ vựng trong ngữ cảnh thực tế.</p><p class="project-desc">Từ nền tảng nhận diện tay đó, nhóm mở rộng thêm các mini-game điều khiển bằng cử chỉ (đua xe, giữ thăng bằng, đập chuột, chém hoa quả) — ba game đầu đều là ý tưởng do tôi đề xuất. Tôi trực tiếp code toàn bộ game đua xe (sinh làn đường và vật cản, ba vùng địa hình đồng bằng / sa mạc / tuyết, dùng Object Pooling để tái sử dụng bản đồ), phần cơ chế nâng tấm phẳng bằng hai tay trong game giữ thăng bằng, và hệ thống điểm / số mạng cho game đập chuột — sau đó được tái dùng sang các mini-game khác. Ngoài ra tôi tham gia một phần nhỏ trong module nhận diện cử chỉ chính và làm UI cơ bản.</p>
+                <p class="project-more-label">Toàn bộ công nghệ</p>
+                <div class="project-stack">
               <span class="stack-tag">Unity</span>
               <span class="stack-tag">C#</span>
               <span class="stack-tag">MediaPipe</span>
@@ -321,45 +307,43 @@
               <span class="stack-tag">JSON</span>
               <span class="stack-tag">Git/GitHub</span>
             </div>
-            <div class="project-role">
-              <span class="mono">Role:</span> Unity Developer — Gesture Recognition &amp; Mini-games
-            </div>
-            <div class="project-links">
-              <a href="https://github.com/nguyenlamgiabao/Portfolio/releases/download/lastest/HandyMaster.rar" target="_blank" rel="noopener" class="btn btn-primary">
-                Download Demo ↗
-              </a>
-            </div>
+              </div>
+            </details>
           </div>
         </article>
 
-        <!-- ─── PROJECT 2: Frenzy (Group Project, 2 người) ─── -->
-        <article class="project-card fade-up delay-1">
+        <article id="project-frenzy" class="project-card fade-up delay-1" style="--project-accent: var(--tag-red)">
           <div class="project-image">
             <div class="swiper mySwiper">
-              <div class="swiper-wrapper">
-                <div class="swiper-slide"><img src="images/Frenzy-menu.png" alt="Frenzy - menu"></div>
-                <div class="swiper-slide"><img src="images/Frenzy-gameplay.png" alt="Frenzy - gameplay"></div>
-              </div>
+              <div class="swiper-wrapper"><div class="swiper-slide"><img src="images/Frenzy-menu.png" alt="Frenzy - menu" loading="lazy"></div><div class="swiper-slide"><img src="images/Frenzy-gameplay.png" alt="Frenzy - gameplay" loading="lazy"></div></div>
               <div class="swiper-button-next"></div>
               <div class="swiper-button-prev"></div>
             </div>
-            <div class="project-badge">Featured</div>
+            
           </div>
           <div class="project-body">
             <div class="project-meta">
               <span class="project-type">3D Game · Dự án nhóm (2 người)</span>
               <span class="project-year">2026</span>
             </div>
-
             <h3 class="project-title">Frenzy</h3>
-
-            <p class="project-desc">
-              Game hành động sống sót theo từng đợt (wave-survival) — nhân vật và quái là sprite 2D di chuyển trong không gian 3D. Quái rơi ngọc kinh nghiệm khi bị hạ; nhặt đủ kinh nghiệm sẽ mở màn hình nâng cấp với 3 lựa chọn ngẫu nhiên giữa chỉ số và kỹ năng. Vũ khí khởi đầu là bom, có thể nâng cấp thành bom dính hoặc bom ném thường, mở thêm đạn bắn tỏa, tăng tầm và sát thương. Người chơi hồi máu bằng cách đánh trúng liên tục 7 lần vào quái, di chuyển bằng chạy / nhảy / lướt có thời gian hồi. Tiến trình (số mạng, điểm cao nhất, tổng thời gian chơi) được lưu bằng JSON để làm hệ thống thành tích, có màn hình tổng kết khi thua và âm thanh / cài đặt xuyên suốt từ menu sang màn chơi chính.
-            </p>
-            <p class="project-desc">
-              Dự án nhóm 2 người: tôi phụ trách toàn bộ lập trình (chiến đấu, sinh quái, nâng cấp, lưu tiến trình, âm thanh, UI cơ bản...), thành viên còn lại phụ trách hình ảnh / vẽ và hoàn thiện giao diện dựa trên bản UI cơ bản tôi dựng sẵn. Game cũng được tôi kiểm thử toàn diện với 68 test case thủ công và 34 test case tự động (Unity Test Framework), cùng báo cáo tổng kết kiểm thử theo chuẩn IEEE 829.
-            </p>
-            <div class="project-stack">
+            <p class="project-hook">Game sinh tồn theo đợt: nhân vật và quái là sprite 2D di chuyển trong không gian 3D.</p>
+            <ul class="project-points"><li>Tôi lập trình toàn bộ: chiến đấu, sinh quái, màn hình nâng cấp với 3 lựa chọn ngẫu nhiên, lưu tiến trình bằng JSON, âm thanh, UI cơ bản.</li><li>Kiểm thử toàn diện: 68 test case thủ công, 34 test tự động (Unity Test Framework) và báo cáo tổng kết theo chuẩn IEEE 829.</li><li>Bạn cùng nhóm phụ trách hình ảnh và hoàn thiện giao diện trên bản UI cơ bản tôi dựng sẵn.</li></ul>
+            <div class="project-stack"><span class="stack-tag">Unity</span><span class="stack-tag">C#</span><span class="stack-tag">Unity Test Framework</span><span class="stack-tag">JSON</span></div>
+            <div class="project-role"><span class="mono">Vai trò:</span> Lập trình chính (Gameplay, Hệ thống, QA)</div>
+            <div class="project-links">
+              <a href="https://www.youtube.com/watch?v=x2ZfeOIph3w" target="_blank" rel="noopener" class="btn btn-primary">
+                YouTube ↗
+              </a>
+            
+              <a href="frenzy.html" class="btn btn-outline">Case study →</a>
+            </div>
+            <details class="project-more">
+              <summary>Xem chi tiết</summary>
+              <div class="project-more-body">
+                <p class="project-desc">Game hành động sống sót theo từng đợt (wave-survival) — nhân vật và quái là sprite 2D di chuyển trong không gian 3D. Quái rơi ngọc kinh nghiệm khi bị hạ; nhặt đủ kinh nghiệm sẽ mở màn hình nâng cấp với 3 lựa chọn ngẫu nhiên giữa chỉ số và kỹ năng. Vũ khí khởi đầu là bom, có thể nâng cấp thành bom dính hoặc bom ném thường, mở thêm đạn bắn tỏa, tăng tầm và sát thương. Người chơi hồi máu bằng cách đánh trúng liên tục 7 lần vào quái, di chuyển bằng chạy / nhảy / lướt có thời gian hồi. Tiến trình (số mạng, điểm cao nhất, tổng thời gian chơi) được lưu bằng JSON để làm hệ thống thành tích, có màn hình tổng kết khi thua và âm thanh / cài đặt xuyên suốt từ menu sang màn chơi chính.</p><p class="project-desc">Dự án nhóm 2 người: tôi phụ trách toàn bộ lập trình (chiến đấu, sinh quái, nâng cấp, lưu tiến trình, âm thanh, UI cơ bản...), thành viên còn lại phụ trách hình ảnh / vẽ và hoàn thiện giao diện dựa trên bản UI cơ bản tôi dựng sẵn. Game cũng được tôi kiểm thử toàn diện với 68 test case thủ công và 34 test case tự động (Unity Test Framework), cùng báo cáo tổng kết kiểm thử theo chuẩn IEEE 829.</p>
+                <p class="project-more-label">Toàn bộ công nghệ</p>
+                <div class="project-stack">
               <span class="stack-tag">Unity</span>
               <span class="stack-tag">C#</span>
               <span class="stack-tag">Object Pooling</span>
@@ -369,82 +353,78 @@
               <span class="stack-tag">Unity Test Framework</span>
               <span class="stack-tag">Git</span>
             </div>
-            <div class="project-role">
-              <span class="mono">Role:</span> Lập trình chính (Gameplay, Hệ thống, QA)
-            </div>
-             <div class="project-links">
-              <a href="https://www.youtube.com/watch?v=x2ZfeOIph3w" target="_blank" rel="noopener" class="btn btn-primary">
-                Youtube ↗
-              </a>
-            </div>
+              </div>
+            </details>
           </div>
         </article>
 
-        <!-- ─── PROJECT 3: "Need a hand?" — Photon Fusion Co-op (Group Project) — TÊN TẠM ─── -->
-        <article class="project-card fade-up delay-2">
-         <div class="project-image">
+        <article class="project-card fade-up delay-2" style="--project-accent: var(--tag-blue)">
+          <div class="project-image">
             <div class="swiper mySwiper">
-              <div class="swiper-wrapper">
-                <div class="swiper-slide"><img src="images/need-a-hand-menu.png" alt="Need a hand? - menu"></div>
-                <div class="swiper-slide"><img src="images/need-a-hand-gamplay.png" alt="Need a hand? - gameplay"></div>
-              </div>
+              <div class="swiper-wrapper"><div class="swiper-slide"><img src="images/need-a-hand-menu.png" alt="Need a hand? - menu" loading="lazy"></div><div class="swiper-slide"><img src="images/need-a-hand-gamplay.png" alt="Need a hand? - gameplay" loading="lazy"></div></div>
               <div class="swiper-button-next"></div>
               <div class="swiper-button-prev"></div>
             </div>
-            <div class="project-badge">Featured</div>
+            
           </div>
           <div class="project-body">
             <div class="project-meta">
-              <span class="project-type">Multiplayer Game · Dự án nhóm(4 người) </span>
+              <span class="project-type">Multiplayer Game · Dự án nhóm (4 người)</span>
               <span class="project-year">2026</span>
             </div>
-
             <h3 class="project-title">Need a hand?</h3>
-
-            <p class="project-desc">
-              Game hợp tác trực tuyến 2 người chơi trên Photon Fusion (bản Free): mỗi người điều khiển một cánh tay có thể vươn dài để phối hợp cầm và di chuyển vật thể cùng đối phương. Có hệ thống stamina, tạo phòng bằng mã code để người chơi thứ hai tham gia, thông báo cho cả hai khi có người bị văng khỏi phòng, và cho phép nhập lại mã để vào lại game. Phần đồng bộ mạng vẫn đang được tiếp tục tối ưu.
-            </p>
-            <p class="project-desc">
-              Làm cùng lúc với Handy Master — đây là 1 trong 2 dự án nhóm của tôi trong năm 2026. Tôi phụ trách tạo phòng, xử lý tham gia / ngắt kết nối và thông báo hai chiều, đồng bộ stamina, một phần nhỏ chức năng cánh tay, cơ chế nối hai cánh tay bằng Configurable Joint, cùng bản UI cơ bản ban đầu. Cơ chế tay chính (cầm nắm, dùng stamina khi nâng vật, ragdoll tay) do một thành viên khác đảm nhiệm, và giao diện sau đó cũng được bạn ấy hoàn thiện lại.
-            </p>
-            <div class="project-stack">
+            <p class="project-hook">Game hợp tác trực tuyến 2 người trên Photon Fusion: mỗi người điều khiển một cánh tay vươn dài để cùng cầm và di chuyển vật thể.</p>
+            <ul class="project-points"><li>Tôi phụ trách tạo phòng bằng mã code, xử lý tham gia / ngắt kết nối với thông báo hai chiều, và đồng bộ stamina.</li><li>Làm cơ chế nối hai cánh tay bằng Configurable Joint, một phần chức năng cánh tay và bản UI cơ bản ban đầu.</li><li>Cơ chế tay chính (cầm nắm, ragdoll tay) do thành viên khác đảm nhiệm; phần đồng bộ mạng vẫn đang được tối ưu.</li></ul>
+            <div class="project-stack"><span class="stack-tag">Unity</span><span class="stack-tag">C#</span><span class="stack-tag">Photon Fusion 2</span><span class="stack-tag">Configurable Joint</span></div>
+            <div class="project-role"><span class="mono">Vai trò:</span> Networking &amp; Gameplay Programmer</div>
+            <div class="project-links">
+            
+              <a href="https://youtu.be/98WCCD6YGwM" target="_blank" rel="noopener" class="btn btn-primary">
+                YouTube ↗
+              </a>
+            </div>
+            <details class="project-more">
+              <summary>Xem chi tiết</summary>
+              <div class="project-more-body">
+                <p class="project-desc">Game hợp tác trực tuyến 2 người chơi trên Photon Fusion (bản Free): mỗi người điều khiển một cánh tay có thể vươn dài để phối hợp cầm và di chuyển vật thể cùng đối phương. Có hệ thống stamina, tạo phòng bằng mã code để người chơi thứ hai tham gia, thông báo cho cả hai khi có người bị văng khỏi phòng, và cho phép nhập lại mã để vào lại game. Phần đồng bộ mạng vẫn đang được tiếp tục tối ưu.</p><p class="project-desc">Làm cùng lúc với Handy Master — đây là 1 trong 2 dự án nhóm của tôi trong năm 2026. Tôi phụ trách tạo phòng, xử lý tham gia / ngắt kết nối và thông báo hai chiều, đồng bộ stamina, một phần nhỏ chức năng cánh tay, cơ chế nối hai cánh tay bằng Configurable Joint, cùng bản UI cơ bản ban đầu. Cơ chế tay chính (cầm nắm, dùng stamina khi nâng vật, ragdoll tay) do một thành viên khác đảm nhiệm, và giao diện sau đó cũng được bạn ấy hoàn thiện lại.</p>
+                <p class="project-more-label">Toàn bộ công nghệ</p>
+                <div class="project-stack">
               <span class="stack-tag">Unity</span>
               <span class="stack-tag">C#</span>
               <span class="stack-tag">Photon Fusion 2</span>
               <span class="stack-tag">Configurable Joint</span>
               <span class="stack-tag">Git</span>
             </div>
-            <div class="project-role">
-              <span class="mono">Role:</span> Networking &amp; Gameplay Programmer
-            </div>
-            <div class="project-links">
-            
-              <a href="  https://youtu.be/98WCCD6YGwM" target="_blank" rel="noopener" class="btn btn-primary">
-                Youtube ↗
-              </a>
-            </div>
+              </div>
+            </details>
           </div>
         </article>
 
-        <!-- ─── PROJECT 4: Arena Survival (Solo) ─── -->
-        <article class="project-card fade-up delay-3">
-             <div class="project-image">
-            <div class="project-image-placeholder">
-              <i data-lucide="link-2"></i>
-            </div>
+      </div><!-- /projects-grid -->
+
+      <div class="project-list">
+        <h3 class="list-heading fade-up">Các dự án khác</h3>
+
+        <article class="project-row fade-up" style="--project-accent: var(--tag-teal)">
+          <div class="project-meta">
+            <span class="project-type">Game · Dự án cá nhân</span>
+            <span class="project-year">2025–2026</span>
           </div>
-          <div class="project-body">
-            <div class="project-meta">
-              <span class="project-type">Game · Dự án cá nhân</span>
-              <span class="project-year">2025–2026</span>
+          <h3 class="project-title">Arena Survival</h3>
+          <p class="project-hook">Dự án cá nhân thiên về thử nghiệm kiến trúc code: spawn quái tái sử dụng bằng Object Pooling, sát thương / máu dùng chung một Interface, số sát thương được gộp lại để giảm tải UI.</p>
+          <div class="project-stack"><span class="stack-tag">Unity</span><span class="stack-tag">C#</span><span class="stack-tag">Object Pooling</span><span class="stack-tag">Event System</span></div>
+          <div class="project-role"><span class="mono">Vai trò:</span> Solo Developer</div>
+          <div class="project-links">
+              <a href="https://github.com/nguyenlamgiabao/Gam202" target="_blank" rel="noopener" class="btn btn-primary">
+                GitHub ↗
+              </a>
             </div>
-
-            <h3 class="project-title">Arena Survival</h3>
-
-            <p class="project-desc">
-              Dự án cá nhân thiên về thử nghiệm kiến trúc code hơn là nội dung gameplay. Quái xuất hiện qua hệ thống spawn và được tái sử dụng bằng Object Pooling; sát thương / máu của người chơi lẫn quái dùng chung một Interface để dễ tái sử dụng. Số sát thương hiển thị trên đầu quái được gộp lại khi nhiều đòn trúng cùng lúc, giúp giảm tải UI và tránh lag. Người chơi vượt qua từng đợt (wave) quái với một số skill cơ bản, sau vài đợt sẽ gặp boss, và số lượng quái tăng dần theo thời gian. Hệ thống Event được dùng để giảm phụ thuộc trực tiếp giữa các thành phần.
-            </p>
-            <div class="project-stack">
+          <details class="project-more">
+              <summary>Xem chi tiết</summary>
+              <div class="project-more-body">
+                <p class="project-desc">Dự án cá nhân thiên về thử nghiệm kiến trúc code hơn là nội dung gameplay. Quái xuất hiện qua hệ thống spawn và được tái sử dụng bằng Object Pooling; sát thương / máu của người chơi lẫn quái dùng chung một Interface để dễ tái sử dụng. Số sát thương hiển thị trên đầu quái được gộp lại khi nhiều đòn trúng cùng lúc, giúp giảm tải UI và tránh lag. Người chơi vượt qua từng đợt (wave) quái với một số skill cơ bản, sau vài đợt sẽ gặp boss, và số lượng quái tăng dần theo thời gian. Hệ thống Event được dùng để giảm phụ thuộc trực tiếp giữa các thành phần.</p>
+                <p class="project-more-label">Toàn bộ công nghệ</p>
+                <div class="project-stack">
               <span class="stack-tag">Unity</span>
               <span class="stack-tag">C#</span>
               <span class="stack-tag">Object Pooling</span>
@@ -452,113 +432,81 @@
               <span class="stack-tag">Interface-based Architecture</span>
               <span class="stack-tag">Git</span>
             </div>
-            <div class="project-role">
-              <span class="mono">Role:</span> Solo Developer
-            </div>
-            <div class="project-links">
-              <a href="https://github.com/nguyenlamgiabao/Gam202" target="_blank" rel="noopener" class="btn btn-primary">
-                GitHub ↗
-              </a>
-            </div>
-          </div>
+              </div>
+            </details>
         </article>
 
-        <!-- ─── PROJECT 5: Bóng tối huyền bí (Solo) ─── -->
-        <article class="project-card fade-up">
-          <div class="project-image">
-            <div class="swiper mySwiper">
-              <div class="swiper-wrapper">
-                <div class="swiper-slide"><img src="images/duAnMauPreview.png" alt="Bóng tối huyền bí - gameplay"></div>
-                <div class="swiper-slide"><img src="images/duAnMauPreview2.png" alt="Bóng tối huyền bí - màn chơi"></div>
-                <div class="swiper-slide"><img src="images/duAnMauPreview3.png" alt="Bóng tối huyền bí - chiến đấu"></div>
-              </div>
-              <div class="swiper-button-next"></div>
-              <div class="swiper-button-prev"></div>
-            </div>
+        <article class="project-row fade-up delay-1" style="--project-accent: var(--tag-purple)">
+          <div class="project-meta">
+            <span class="project-type">2D Game · Solo</span>
+            <span class="project-year">2025</span>
           </div>
-          <div class="project-body">
-            <div class="project-meta">
-              <span class="project-type">2D Game · Solo</span>
-              <span class="project-year">2025</span>
+          <h3 class="project-title">Bóng tối huyền bí</h3>
+          <p class="project-hook">Game 2D hành động, giải đố nhẹ — dự án cá nhân đầu tiên. Tôi tự làm toàn bộ từ GDD, lập trình, thiết kế màn chơi, UI, animation đến hoàn thiện (3 màn chơi).</p>
+          <div class="project-stack"><span class="stack-tag">Unity</span><span class="stack-tag">C#</span><span class="stack-tag">Tilemap</span><span class="stack-tag">Physics 2D</span></div>
+          <div class="project-role"><span class="mono">Vai trò:</span> Solo Developer</div>
+          <div class="project-links">
+              <a href="https://github.com/nguyenlamgiabao/Portfolio/releases/download/v1.1/BongToiHuyenBi.rar" target="_blank" rel="noopener" class="btn btn-primary">
+                Tải bản demo ↗
+              </a>
+              <a href="https://youtu.be/WTUHbrVmj9Y?si=bxNfH4ZS6bgUGdk_" target="_blank" rel="noopener" class="btn btn-outline">
+                YouTube ↗
+              </a>
             </div>
-
-            <h3 class="project-title">Bóng tối huyền bí</h3>
-
-            <p class="project-desc">
-              Game 2D hành động, giải đố nhẹ được phát triển như dự án cá nhân đầu tiên — cũng là dự án gọn gàng nhất của tôi. Tôi tự thực hiện toàn bộ quy trình từ viết GDD, lập trình gameplay, thiết kế màn chơi, UI, animation đến hoàn thiện sản phẩm. Dự án gồm 3 màn chơi với hệ thống chiến đấu bằng cung tên, quái vật và bẫy di chuyển cơ bản, hệ thống tính điểm, một số mạng chơi giới hạn (hết mạng thì chơi lại từ đầu), và chạm cửa để hoàn thành màn.
-            </p>
-            <div class="project-stack">
+          <details class="project-more">
+              <summary>Xem chi tiết</summary>
+              <div class="project-more-body">
+                <div class="project-gallery"><img src="images/duAnMauPreview.png" alt="Bóng tối huyền bí - gameplay" loading="lazy"><img src="images/duAnMauPreview2.png" alt="Bóng tối huyền bí - màn chơi" loading="lazy"><img src="images/duAnMauPreview3.png" alt="Bóng tối huyền bí - chiến đấu" loading="lazy"></div><p class="project-desc">Game 2D hành động, giải đố nhẹ được phát triển như dự án cá nhân đầu tiên — cũng là dự án gọn gàng nhất của tôi. Tôi tự thực hiện toàn bộ quy trình từ viết GDD, lập trình gameplay, thiết kế màn chơi, UI, animation đến hoàn thiện sản phẩm. Dự án gồm 3 màn chơi với hệ thống chiến đấu bằng cung tên, quái vật và bẫy di chuyển cơ bản, hệ thống tính điểm, một số mạng chơi giới hạn (hết mạng thì chơi lại từ đầu), và chạm cửa để hoàn thành màn.</p>
+                <p class="project-more-label">Toàn bộ công nghệ</p>
+                <div class="project-stack">
               <span class="stack-tag">Unity</span>
               <span class="stack-tag">C#</span>
               <span class="stack-tag">Tilemap</span>
               <span class="stack-tag">Physics 2D</span>
             </div>
-            <div class="project-role">
-              <span class="mono">Role:</span> Solo Developer
-            </div>
-            <div class="project-links">
-              <a href="https://github.com/nguyenlamgiabao/Portfolio/releases/download/v1.1/BongToiHuyenBi.rar" target="_blank" rel="noopener" class="btn btn-primary">
-                Download Demo ↗
-              </a>
-              <a href="https://youtu.be/WTUHbrVmj9Y?si=bxNfH4ZS6bgUGdk_" target="_blank" rel="noopener" class="btn btn-outline">
-                Youtube ↗
-              </a>
-            </div>
-          </div>
+              </div>
+            </details>
         </article>
 
-        <!-- ─── PROJECT 6: Hollow Soul (Group Project, dự án đầu tay) ─── -->
-        <article class="project-card fade-up delay-2">
-          <div class="project-image">
-            <div class="swiper mySwiper">
-              <div class="swiper-wrapper">
-                <div class="swiper-slide"><img src="images/hollowSoulProjectPreview.png" alt="Hollow Soul - gameplay"></div>
-                <div class="swiper-slide"><img src="images/hollowSoulProjectPreview2.png" alt="Hollow Soul - chiến đấu"></div>
-                <div class="swiper-slide"><img src="images/hollowSoulProjectPreview3.png" alt="Hollow Soul - map"></div>
-              </div>
-              <div class="swiper-button-next"></div>
-              <div class="swiper-button-prev"></div>
-            </div>
+        <article class="project-row fade-up delay-2" style="--project-accent: var(--tag-blue)">
+          <div class="project-meta">
+            <span class="project-type">2D Game · Dự án nhóm (3 người)</span>
+            <span class="project-year">2025</span>
           </div>
-          <div class="project-body">
-            <div class="project-meta">
-              <span class="project-type">2D Game · Dự án nhóm (3 người)</span>
-              <span class="project-year">2025</span>
+          <h3 class="project-title">Hollow Soul</h3>
+          <p class="project-hook">Dự án nhóm đầu tay (3 người, khoảng 5 tuần): game hành động platform 2D, tôi phụ trách lập trình chính phần gameplay và combat. Bài học lớn nhất là quản lý mã nguồn và tối ưu code.</p>
+          <div class="project-stack"><span class="stack-tag">Unity</span><span class="stack-tag">C#</span><span class="stack-tag">Cinemachine</span><span class="stack-tag">Tilemap</span></div>
+          <div class="project-role"><span class="mono">Vai trò:</span> Lập trình chính (Gameplay &amp; Combat) / Thiết kế Map</div>
+          <div class="project-links">
+              <a href="https://nguyenlamgiabao.itch.io/hollow-soul" target="_blank" rel="noopener" class="btn btn-primary">
+                Tải bản demo ↗
+              </a>
+              <a href="https://youtu.be/oEkba8PIToo?si=B6o7_oT7nsOTTph2" target="_blank" rel="noopener" class="btn btn-outline">
+                Trailer gameplay ↗
+              </a>
+              <a href="https://youtu.be/zX7tzPUxS2Y?si=9EtAE5xuJdL8uCLa" target="_blank" rel="noopener" class="btn btn-outline">
+                Gameplay đầy đủ ↗
+              </a>
             </div>
-
-            <h3 class="project-title">Hollow Soul</h3>
-
-            <p class="project-desc">
-              Dự án nhóm đầu tiên của tôi (nhóm 3 người, làm trong một môn học, khoảng 5 tuần) — game hành động 2D góc nhìn platform trên PC: điều khiển một hiệp sĩ đi thu thập lại các linh hồn bị đánh cắp, chiến đấu lấy tiền nâng cấp chỉ số rồi vượt qua từng màn. Nhân vật di chuyển, lướt, nhảy, ngồi, ra combo ở nhiều tư thế và mở khoá chiêu thức sau khi hạ boss; có nhiều loại quái cận chiến / tầm xa và boss với kỹ năng riêng, hệ thống ánh sáng, âm thanh, bẫy / checkpoint, cùng UI nâng cấp và cài đặt.
-            </p>
-            <p class="project-desc">
-              Tôi phụ trách lập trình chính, các luồng chơi (di chuyển, chiến đấu, combo, chiêu thức), thử thách trong màn và một phần thiết kế map; 2 thành viên còn lại phụ trách phần map còn lại và hệ thống nâng cấp chỉ số. Đây là dự án đầu tay nên việc quản lý mã nguồn và tối ưu code còn nhiều hạn chế — cũng là bài học lớn nhất tôi mang theo cho các dự án sau này.
-            </p>
-            <div class="project-stack">
+          <details class="project-more">
+              <summary>Xem chi tiết</summary>
+              <div class="project-more-body">
+                <div class="project-gallery"><img src="images/hollowSoulProjectPreview.png" alt="Hollow Soul - gameplay" loading="lazy"><img src="images/hollowSoulProjectPreview2.png" alt="Hollow Soul - chiến đấu" loading="lazy"><img src="images/hollowSoulProjectPreview3.png" alt="Hollow Soul - map" loading="lazy"></div><p class="project-desc">Dự án nhóm đầu tiên của tôi (nhóm 3 người, làm trong một môn học, khoảng 5 tuần) — game hành động 2D góc nhìn platform trên PC: điều khiển một hiệp sĩ đi thu thập lại các linh hồn bị đánh cắp, chiến đấu lấy tiền nâng cấp chỉ số rồi vượt qua từng màn. Nhân vật di chuyển, lướt, nhảy, ngồi, ra combo ở nhiều tư thế và mở khoá chiêu thức sau khi hạ boss; có nhiều loại quái cận chiến / tầm xa và boss với kỹ năng riêng, hệ thống ánh sáng, âm thanh, bẫy / checkpoint, cùng UI nâng cấp và cài đặt.</p><p class="project-desc">Tôi phụ trách lập trình chính, các luồng chơi (di chuyển, chiến đấu, combo, chiêu thức), thử thách trong màn và một phần thiết kế map; 2 thành viên còn lại phụ trách phần map còn lại và hệ thống nâng cấp chỉ số. Đây là dự án đầu tay nên việc quản lý mã nguồn và tối ưu code còn nhiều hạn chế — cũng là bài học lớn nhất tôi mang theo cho các dự án sau này.</p>
+                <p class="project-more-label">Toàn bộ công nghệ</p>
+                <div class="project-stack">
               <span class="stack-tag">Unity</span>
               <span class="stack-tag">C#</span>
               <span class="stack-tag">Cinemachine</span>
               <span class="stack-tag">Tilemap</span>
               <span class="stack-tag">Git</span>
             </div>
-            <div class="project-role">
-              <span class="mono">Role:</span> Lập trình chính (Gameplay &amp; Combat) / Thiết kế Map
-            </div>
-            <div class="project-links">
-              <a href="https://nguyenlamgiabao.itch.io/hollow-soul" target="_blank" rel="noopener" class="btn btn-primary">
-                Download Demo ↗
-              </a>
-              <a href="https://youtu.be/oEkba8PIToo?si=B6o7_oT7nsOTTph2" target="_blank" rel="noopener" class="btn btn-outline">
-                Gameplay Trailer ↗
-              </a>
-              <a href="https://youtu.be/zX7tzPUxS2Y?si=9EtAE5xuJdL8uCLa" target="_blank" rel="noopener" class="btn btn-outline">
-                Full Gameplay ↗
-              </a>
-            </div>
-          </div>
+              </div>
+            </details>
         </article>
 
-        <!-- ─── PROJECT 5: Gong Cha Website Remake ─── -->
+      </div><!-- /project-list -->
+
+      <!-- ─── PROJECT 5: Gong Cha Website Remake ─── -->
         <!-- <article class="project-card fade-up delay-1">
           <div class="project-image">
             <img
@@ -582,7 +530,7 @@
               <span class="stack-tag">CSS</span>
             </div>
             <div class="project-role">
-              <span class="mono">Role:</span> Frontend Developer
+              <span class="mono">Vai trò:</span> Frontend Developer
             </div>
             <div class="project-links">
     
@@ -626,7 +574,7 @@
               <span class="stack-tag">CSS</span>
             </div>
             <div class="project-role">
-              <span class="mono">Role:</span> Frontend Developer
+              <span class="mono">Vai trò:</span> Frontend Developer
             </div>
             <div class="project-links">
     
@@ -640,7 +588,30 @@
           </div>
         </article> -->
 
-      </div><!-- /projects-grid -->
+      
+
+      <!-- ═══ TÙY CHỌN: "Mình hay nghịch gì" ═══
+           Bỏ comment khi bạn đã có link và muốn đưa vào. Các dự án phụ này làm trang có "chất người" hơn.
+        <div class="project-list fade-up">
+          <h3 class="list-heading">Mình hay nghịch gì</h3>
+          <article class="project-row" style="--project-accent: var(--tag-teal)">
+            <h3 class="project-title">Mèo Desktop</h3>
+            <p class="project-hook">Chú mèo thú cưng sống trên màn hình máy tính (Electron): có thể cho ăn, ngủ, chơi, vuốt ve. [BẠN SỬA LẠI CHO ĐÚNG]</p>
+            <div class="project-links"><a href="LINK_GITHUB" target="_blank" rel="noopener" class="btn btn-outline">GitHub ↗</a></div>
+          </article>
+          <article class="project-row" style="--project-accent: var(--tag-purple)">
+            <h3 class="project-title">Luyện gõ phím tiếng Việt</h3>
+            <p class="project-hook">Web luyện gõ phím tiếng Việt với chế độ tính giờ / vô hạn, âm thanh và giao diện tùy chỉnh. [BẠN SỬA LẠI CHO ĐÚNG]</p>
+            <div class="project-links"><a href="LINK_DEMO" target="_blank" rel="noopener" class="btn btn-outline">Dùng thử ↗</a></div>
+          </article>
+          <article class="project-row" style="--project-accent: var(--tag-red)">
+            <h3 class="project-title">Pixel YouTube</h3>
+            <p class="project-hook">Userscript làm tiêu đề và nền trang YouTube đổi màu theo video / thumbnail. [BẠN SỬA LẠI CHO ĐÚNG]</p>
+            <div class="project-links"><a href="LINK_GITHUB" target="_blank" rel="noopener" class="btn btn-outline">GitHub ↗</a></div>
+          </article>
+        </div>
+      -->
+
     </div>
   </section>
 
@@ -652,8 +623,8 @@
     <div class="container">
 
       <div class="section-header fade-up">
-        <span class="section-label">Contact</span>
-        <h2 class="section-title">Let's Connect</h2>
+        <span class="section-label">Liên hệ</span>
+        <h2 class="section-title">Cùng trò chuyện</h2>
         <p class="section-subtitle">
           Tôi đang tìm kiếm cơ hội thực tập. Nếu bạn có cơ hội phù hợp,
           hãy liên hệ — tôi phản hồi khá nhanh.
@@ -664,8 +635,7 @@
 
         <!-- Email -->
         <a
-          href="https://mail.google.com/mail"
-          target="_blank"
+          href="mailto:hemeimyu@gmail.com"
           class="contact-card"
           aria-label="Gửi email"
         >
@@ -703,11 +673,11 @@
         <a
           href="tel:0866877414"
           class="contact-card"
-          aria-label="Gọi điện"
+          aria-label="Gọi điện thoại"
         >
           <div class="contact-icon"><i data-lucide="phone"></i></div>
           <div class="contact-info">
-            <span class="contact-label mono">Phone</span>
+            <span class="contact-label mono">Điện thoại</span>
             <!-- 0866877414 -->
             <span class="contact-value">0866 877 414</span>
           </div>

@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Frenzy — Case study · Gia Bảo</title>
+  <meta name="description" content="Case study Frenzy: game sinh tồn theo đợt làm bằng Unity — lập trình toàn bộ gameplay, hệ thống và kiểm thử (68 test thủ công, 34 test tự động, báo cáo IEEE 829)." />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Frenzy — Case study · Gia Bảo" />
+  <meta property="og:description" content="Game sinh tồn theo đợt (Unity): gameplay, hệ thống lưu tiến trình và kiểm thử toàn diện." />
+  <meta property="og:image" content="https://nguyenlamgiabao.github.io/Portfolio/images/Frenzy-gameplay.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" type="image/png" href="images/B.png">
+
+  <script>
+    (function () {
+      try {
+        var stored = localStorage.getItem('theme-preference') || 'auto';
+        var systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        var resolved = stored === 'auto' ? (systemDark ? 'dark' : 'light') : stored;
+        document.documentElement.setAttribute('data-theme', resolved);
+      } catch (e) {}
+    })();
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js"></script>
+  <link rel="stylesheet" href="style.css?v=10302026-2" />
+</head>
+<body>
+
+  <header class="navbar scrolled" id="navbar">
+    <nav class="nav-inner container">
+      <a href="index.html" class="nav-logo">Gia Bảo</a>
+      <ul class="nav-links">
+        <li><a href="index.html#projects">← Tất cả dự án</a></li>
+        <li><a href="index.html#contact">Liên hệ</a></li>
+      </ul>
+      <div class="nav-actions">
+        <div class="theme-toggle" role="group" aria-label="Chọn giao diện sáng / tối">
+          <button type="button" class="theme-btn" data-theme-choice="auto" title="Tự động theo hệ thống" aria-label="Tự động theo hệ thống"><i data-lucide="monitor"></i></button>
+          <button type="button" class="theme-btn" data-theme-choice="light" title="Giao diện sáng" aria-label="Giao diện sáng"><i data-lucide="sun"></i></button>
+          <button type="button" class="theme-btn" data-theme-choice="dark" title="Giao diện tối" aria-label="Giao diện tối"><i data-lucide="moon"></i></button>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main class="cs-main">
+    <div class="container">
+
+      <a href="index.html#projects" class="cs-back">← Tất cả dự án</a>
+
+      <span class="section-label">Case study</span>
+      <h1 class="cs-title">Frenzy</h1>
+      <p class="cs-lead">
+        Game sinh tồn theo đợt làm bằng Unity. Tôi lập trình toàn bộ gameplay và hệ thống, đồng thời tự kiểm thử game theo quy trình bài bản.
+      </p>
+
+      <dl class="cs-meta">
+        <div><dt>Vai trò</dt><dd>Lập trình chính (Gameplay, Hệ thống, QA)</dd></div>
+        <div><dt>Nhóm</dt><dd>2 người — tôi lập trình, bạn cùng nhóm phụ trách hình ảnh và hoàn thiện giao diện</dd></div>
+        <div><dt>Năm</dt><dd>2026</dd></div>
+        <div><dt>Công nghệ</dt><dd>Unity, C#, Shader Graph, Unity Test Framework, JSON, Git</dd></div>
+      </dl>
+
+      <figure class="cs-figure">
+        <img src="images/Frenzy-gameplay.png" alt="Ảnh chơi game Frenzy" />
+        <figcaption>Ảnh chơi game Frenzy.</figcaption>
+      </figure>
+
+      <div class="cs-body">
+
+        <h2>Game là gì</h2>
+        <p>
+          Nhân vật và quái là sprite 2D di chuyển trong không gian 3D. Quái rơi ngọc kinh nghiệm khi bị hạ; nhặt đủ sẽ mở màn hình nâng cấp với 3 lựa chọn ngẫu nhiên giữa chỉ số và kỹ năng.
+          Vũ khí khởi đầu là bom, có thể nâng cấp thành bom dính hoặc bom ném thường, mở thêm đạn bắn tỏa, tăng tầm và sát thương.
+        </p>
+        <p>
+          Người chơi hồi máu bằng cách đánh trúng liên tục 7 lần vào quái, và di chuyển bằng chạy / nhảy / lướt có thời gian hồi.
+        </p>
+
+        <h2>Phần tôi phụ trách</h2>
+        <ul>
+          <li><strong>Chiến đấu</strong> và hệ thống sinh quái theo từng đợt.</li>
+          <li><strong>Hệ thống nâng cấp</strong>: ngọc kinh nghiệm, màn hình chọn 1 trong 3 nâng cấp ngẫu nhiên.</li>
+          <li><strong>Lưu tiến trình bằng JSON</strong> (số mạng, điểm cao nhất, tổng thời gian chơi) để làm hệ thống thành tích, kèm màn hình tổng kết khi thua.</li>
+          <li><strong>Âm thanh và cài đặt</strong> giữ nguyên xuyên suốt từ menu sang màn chơi chính.</li>
+          <li><strong>UI cơ bản</strong>, sau đó bạn cùng nhóm hoàn thiện lại phần hình ảnh dựa trên bản này.</li>
+        </ul>
+
+        <h2>Cách tôi kiểm thử</h2>
+        <p>
+          Phần kiểm thử là một môn học riêng (game testing / QA), và tôi áp dụng thẳng vào Frenzy:
+        </p>
+        <ul>
+          <li><strong>68 test case thủ công</strong> bao phủ các luồng chơi chính.</li>
+          <li><strong>34 test case tự động</strong> viết bằng Unity Test Framework, dùng Reflection để truy cập các trường private khi cần kiểm tra trạng thái bên trong.</li>
+          <li><strong>Integration test</strong> cho các hệ thống phối hợp với nhau.</li>
+          <li><strong>Đo độ phủ mã (code coverage)</strong> bằng số liệu thật thay vì ước lượng.</li>
+          <li><strong>Báo cáo tổng kết kiểm thử theo chuẩn IEEE 829.</strong></li>
+        </ul>
+
+        <!-- ═══ BẠN ĐIỀN: bỏ comment từng phần khi đã viết xong. Càng cụ thể càng tốt, tránh nói chung chung. ═══
+
+        <h2>Một lỗi tôi tìm ra khi kiểm thử</h2>
+        <p>
+          Khi đọc mã nguồn, tôi phát hiện <code>StatisticsManager.RegisterWave()</code> cộng nhầm vào <code>TotalKills</code> thay vì <code>WaveReached</code>.
+          [ĐIỀN: lỗi này đã sửa chưa, cách phát hiện, ảnh hưởng thế nào tới thống kê]
+        </p>
+
+        <h2>Quyết định thiết kế và đánh đổi</h2>
+        <ul>
+          <li>[ĐIỀN: vì sao dùng Object Pooling cho quái / đạn? đo được khác biệt gì?]</li>
+          <li>[ĐIỀN: vì sao dùng Event System thay vì gọi trực tiếp giữa các thành phần?]</li>
+          <li>[ĐIỀN: một thứ bạn làm lại vì lần đầu làm chưa tốt]</li>
+        </ul>
+
+        <h2>Kết quả đo được</h2>
+        <p>[ĐIỀN: % code coverage, số lỗi tìm thấy, FPS khi nhiều quái...]</p>
+
+        <h2>Nếu làm lại</h2>
+        <p>[ĐIỀN: 2–3 điều bạn sẽ làm khác đi]</p>
+
+        -->
+
+        <div class="cs-links">
+          <a href="https://www.youtube.com/watch?v=x2ZfeOIph3w" target="_blank" rel="noopener" class="btn btn-primary">Xem video gameplay ↗</a>
+          <a href="index.html#projects" class="btn btn-outline">← Các dự án khác</a>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p class="footer-copy">© 2026 Nguyễn Lâm Gia Bảo</p>
+      <p class="footer-note mono">Game Developer</p>
+    </div>
+  </footer>
+
+  <script>lucide.createIcons();</script>
+  <script src="script.js?v=08302026-2"></script>
+</body>
+</html>
