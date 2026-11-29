@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Need a hand? — Case study · Gia Bảo</title>
+  <meta name="description" content="Case study Need a hand?: game hợp tác trực tuyến 2 người trên Photon Fusion 2 (Unity) — tạo phòng bằng mã, đồng bộ stamina, xử lý ngắt kết nối." />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Need a hand? — Case study · Gia Bảo" />
+  <meta property="og:description" content="Game hợp tác trực tuyến 2 người, mỗi người một cánh tay vươn dài (Unity, Photon Fusion 2)." />
+  <meta property="og:image" content="https://nguyenlamgiabao.github.io/Portfolio/images/need-a-hand-gamplay.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" type="image/png" href="images/B.png">
+
+  <script>
+    (function () {
+      try {
+        var stored = localStorage.getItem('theme-preference') || 'auto';
+        var systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        var resolved = stored === 'auto' ? (systemDark ? 'dark' : 'light') : stored;
+        document.documentElement.setAttribute('data-theme', resolved);
+      } catch (e) {}
+    })();
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js"></script>
+  <link rel="stylesheet" href="style.css?v=10302026-3" />
+</head>
+<body>
+
+  <header class="navbar scrolled" id="navbar">
+    <nav class="nav-inner container">
+      <a href="index.html" class="nav-logo">Gia Bảo</a>
+      <ul class="nav-links">
+        <li><a href="index.html#projects">← Tất cả dự án</a></li>
+        <li><a href="index.html#contact">Liên hệ</a></li>
+      </ul>
+      <div class="nav-actions">
+        <div class="theme-toggle" role="group" aria-label="Chọn giao diện sáng / tối">
+          <button type="button" class="theme-btn" data-theme-choice="auto" title="Tự động theo hệ thống" aria-label="Tự động theo hệ thống"><i data-lucide="monitor"></i></button>
+          <button type="button" class="theme-btn" data-theme-choice="light" title="Giao diện sáng" aria-label="Giao diện sáng"><i data-lucide="sun"></i></button>
+          <button type="button" class="theme-btn" data-theme-choice="dark" title="Giao diện tối" aria-label="Giao diện tối"><i data-lucide="moon"></i></button>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main class="cs-main">
+    <div class="container">
+
+      <a href="index.html#projects" class="cs-back">← Tất cả dự án</a>
+
+      <span class="section-label">Case study</span>
+      <h1 class="cs-title">Need a hand?</h1>
+      <p class="cs-lead">Game hợp tác trực tuyến cho 2 người, mỗi người một cánh tay vươn dài. Tôi phụ trách phần mạng: phòng chơi, kết nối và đồng bộ.</p>
+
+      <dl class="cs-meta">
+        <div><dt>Vai trò</dt><dd>Networking &amp; Gameplay Programmer</dd></div>
+        <div><dt>Nhóm</dt><dd>4 người — tôi làm phần mạng và cơ chế nối hai tay; cơ chế tay chính do thành viên khác làm</dd></div>
+        <div><dt>Năm</dt><dd>2026</dd></div>
+        <div><dt>Công nghệ</dt><dd>Unity, C#, Photon Fusion 2, Configurable Joint, Git</dd></div>
+      </dl>
+
+      <figure class="cs-figure">
+        <img src="images/need-a-hand-gamplay.png" alt="Ảnh chơi game Need a hand?" />
+        <figcaption>Ảnh chơi game Need a hand?</figcaption>
+      </figure>
+
+      <div class="cs-body">
+
+        <h2>Game là gì</h2>
+        <p>
+          Game hợp tác trực tuyến cho 2 người chơi trên Photon Fusion 2 (bản Free): mỗi người điều khiển một nhân vật có cánh tay vươn dài, phối hợp để cùng cầm và di chuyển vật thể.
+          Có hệ thống stamina, tạo phòng bằng mã code để người chơi thứ hai tham gia, thông báo cho cả hai khi có người bị văng khỏi phòng, và cho phép nhập lại mã để vào lại game.
+        </p>
+
+        <h2>Phần tôi phụ trách</h2>
+        <ul>
+          <li><strong>Tạo phòng bằng mã code</strong>, xử lý tham gia và ngắt kết nối, kèm thông báo hai chiều cho cả hai người chơi.</li>
+          <li><strong>Đồng bộ stamina</strong> giữa hai máy.</li>
+          <li><strong>Cơ chế nối hai cánh tay</strong> bằng Configurable Joint.</li>
+          <li>Một phần nhỏ chức năng cánh tay và <strong>bản UI cơ bản ban đầu</strong> (sau đó bạn cùng nhóm hoàn thiện lại giao diện).</li>
+        </ul>
+
+        <h2>Bài toán mạng: khi một người rời phòng</h2>
+        <p>
+          Khi một người rời phòng, cả hai bên đều nhận được thông báo, kể cả khi game đã chuyển cảnh. Tôi dùng một thông báo chờ tĩnh (static pending message) trên <code>NetworkManager</code> để giữ thông báo qua các cảnh, và cho phép nhập lại mã phòng để vào lại.
+        </p>
+
+        <!-- ═══ BẠN XÁC NHẬN RỒI MỚI BỎ COMMENT ═══
+             Các mục dưới đây là việc debug bạn đã làm theo ghi chú. Mình chưa chắc phần nào thuộc về bạn
+             và phần nào của bạn cùng nhóm (cơ chế tay chính do bạn khác làm), nên chưa đưa lên trang.
+             Chỉ bỏ comment những mục đúng là bạn làm, và sửa câu cho khớp.
+
+        <h2>Các lỗi khó tôi đã gỡ</h2>
+        <ul>
+          <li><strong>Stamina hao sai</strong> (<code>StaminaManager</code> / <code>RagdollArmController</code>): bỏ giới hạn theo thời gian, thêm hệ số hao thay đổi, sửa lỗi trạng thái cũ của <code>wasExtending</code> bằng hai bước debounce.</li>
+          <li><strong>Tay ragdoll bị rung</strong>: xử lý bằng cách dùng JointDrive kết hợp neo kinematic.</li>
+          <li><strong>Tranh chấp khi hai người cùng nắm một vật</strong>: thêm <code>RagdollHeadState</code> làm bộ điều phối để tránh race condition.</li>
+          <li><strong>Camera Cinemachine 3.x</strong>: xung đột input system, virtual camera bị Brain ghi đè góc xoay.</li>
+        </ul>
+
+        <h2>Quyết định và đánh đổi</h2>
+        <ul>
+          <li>[ĐIỀN: vì sao chọn Photon Fusion 2 bản Free và giới hạn của nó]</li>
+          <li>[ĐIỀN: vì sao dùng Configurable Joint để nối hai tay]</li>
+        </ul>
+
+        <h2>Nếu làm lại</h2>
+        <p>[ĐIỀN: 2–3 điều bạn sẽ làm khác đi]</p>
+
+        -->
+
+        <h2>Trạng thái hiện tại</h2>
+        <p>
+          Phần đồng bộ mạng vẫn đang được tiếp tục tối ưu. Cơ chế tay chính (cầm nắm, dùng stamina khi nâng vật, ragdoll tay) do một thành viên khác đảm nhiệm.
+          Đây là 1 trong 2 dự án nhóm của tôi trong năm 2026, làm cùng lúc với Handy Master.
+        </p>
+
+        <div class="cs-links">
+          <a href="https://youtu.be/98WCCD6YGwM" target="_blank" rel="noopener" class="btn btn-primary">Xem video gameplay ↗</a>
+          <a href="index.html#projects" class="btn btn-outline">← Các dự án khác</a>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p class="footer-copy">© 2026 Nguyễn Lâm Gia Bảo</p>
+      <p class="footer-note mono">Game Developer</p>
+    </div>
+  </footer>
+
+  <script>lucide.createIcons();</script>
+  <script src="script.js?v=08302026-2"></script>
+</body>
+</html>

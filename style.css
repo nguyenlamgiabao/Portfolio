@@ -1419,6 +1419,7 @@ html[data-theme="dark"] .hero-title::after { background-image: url("data:image/s
   }
   .project-row > .project-links .btn { justify-content: center; }
   .project-row > .project-more { grid-column: 1 / -1; }
+  .project-row.is-compact > .project-links { grid-row: 1 / span 3; }
 }
 
 /* ── Case study ── */

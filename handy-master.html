@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Handy Master — Case study · Gia Bảo</title>
+  <meta name="description" content="Case study Handy Master: ứng dụng học ngôn ngữ ký hiệu bằng MediaPipe và các mini-game điều khiển bằng cử chỉ tay — game đua xe, giữ thăng bằng, đập chuột (Unity)." />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Handy Master — Case study · Gia Bảo" />
+  <meta property="og:description" content="Ứng dụng học ngôn ngữ ký hiệu bằng nhận diện cử chỉ tay và các mini-game điều khiển bằng bàn tay (Unity, MediaPipe)." />
+  <meta property="og:image" content="https://nguyenlamgiabao.github.io/Portfolio/images/minijam2.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" type="image/png" href="images/B.png">
+
+  <script>
+    (function () {
+      try {
+        var stored = localStorage.getItem('theme-preference') || 'auto';
+        var systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        var resolved = stored === 'auto' ? (systemDark ? 'dark' : 'light') : stored;
+        document.documentElement.setAttribute('data-theme', resolved);
+      } catch (e) {}
+    })();
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js"></script>
+  <link rel="stylesheet" href="style.css?v=10302026-3" />
+</head>
+<body>
+
+  <header class="navbar scrolled" id="navbar">
+    <nav class="nav-inner container">
+      <a href="index.html" class="nav-logo">Gia Bảo</a>
+      <ul class="nav-links">
+        <li><a href="index.html#projects">← Tất cả dự án</a></li>
+        <li><a href="index.html#contact">Liên hệ</a></li>
+      </ul>
+      <div class="nav-actions">
+        <div class="theme-toggle" role="group" aria-label="Chọn giao diện sáng / tối">
+          <button type="button" class="theme-btn" data-theme-choice="auto" title="Tự động theo hệ thống" aria-label="Tự động theo hệ thống"><i data-lucide="monitor"></i></button>
+          <button type="button" class="theme-btn" data-theme-choice="light" title="Giao diện sáng" aria-label="Giao diện sáng"><i data-lucide="sun"></i></button>
+          <button type="button" class="theme-btn" data-theme-choice="dark" title="Giao diện tối" aria-label="Giao diện tối"><i data-lucide="moon"></i></button>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main class="cs-main">
+    <div class="container">
+
+      <a href="index.html#projects" class="cs-back">← Tất cả dự án</a>
+
+      <span class="section-label">Case study</span>
+      <h1 class="cs-title">Handy Master</h1>
+      <p class="cs-lead">Ứng dụng học ngôn ngữ ký hiệu bằng nhận diện cử chỉ tay, và các mini-game điều khiển bằng bàn tay mà tôi trực tiếp làm. Dự án nhóm 4 người.</p>
+
+      <dl class="cs-meta">
+        <div><dt>Vai trò</dt><dd>Unity Developer — Gesture Recognition &amp; Mini-games</dd></div>
+        <div><dt>Nhóm</dt><dd>4 người — tôi làm các mini-game và hệ thống điều khiển; phần hình ảnh và bảng xếp hạng do bạn cùng nhóm làm</dd></div>
+        <div><dt>Năm</dt><dd>2026</dd></div>
+        <div><dt>Công nghệ</dt><dd>Unity, C#, MediaPipe, Object Pooling, Event System, JSON, Git / GitHub</dd></div>
+      </dl>
+
+      <figure class="cs-figure">
+        <img src="images/minijam2.png" alt="Handy Master — nhận diện cử chỉ tay" />
+        <figcaption>Nhận diện cử chỉ tay trong Handy Master.</figcaption>
+      </figure>
+
+      <div class="cs-body">
+
+        <h2>Dự án là gì</h2>
+        <p>
+          Trước đây có tên <em>Sign Learn</em>: ứng dụng học ngôn ngữ ký hiệu dùng MediaPipe Hand Tracking. Nhóm tự thu thập dữ liệu các điểm mốc trên bàn tay (hand landmark) để huấn luyện nhận diện cử chỉ.
+          Người học xem video bài học rồi làm lại cử chỉ để hệ thống chấm và cho qua màn, kèm các tình huống thực hành như bán hàng và khám bệnh để ôn từ vựng trong ngữ cảnh thực tế.
+        </p>
+        <p>
+          Từ nền tảng nhận diện tay đó, nhóm mở rộng thêm các mini-game điều khiển bằng cử chỉ: đua xe, giữ thăng bằng, đập chuột và chém hoa quả. Ba game đầu đều là ý tưởng do tôi đề xuất.
+        </p>
+
+        <h2>Phần tôi phụ trách</h2>
+        <ul>
+          <li><strong>Game đua xe (toàn bộ):</strong> sinh làn đường và vật cản, ba vùng địa hình đồng bằng / sa mạc / tuyết, dùng Object Pooling để tái sử dụng bản đồ.</li>
+          <li><strong>Game giữ thăng bằng:</strong> cơ chế nâng tấm phẳng bằng hai tay.</li>
+          <li><strong>Game đập chuột:</strong> hệ thống điểm và số mạng, sau đó được tái dùng cho các mini-game khác.</li>
+          <li><strong>Một phần nhỏ</strong> trong module nhận diện cử chỉ chính và UI cơ bản.</li>
+        </ul>
+
+        <h2>Hệ thống điều khiển bằng cử chỉ</h2>
+        <p>
+          Một số hệ thống điều khiển bằng bàn tay mà tôi xây:
+        </p>
+        <ul>
+          <li><strong><code>BalanceController</code></strong>: tịnh tiến tấm phẳng bằng chuẩn hóa tầm với thích nghi theo giá trị đỉnh (adaptive peak-hold reach normalization), và xoay theo đường chéo bằng observer / event pattern với các coroutine chạy một lần.</li>
+          <li><strong>Vô-lăng điều khiển bằng tay</strong> trên UI canvas (<code>SnapFollowHand</code> / <code>SteeringWheelController</code>, chế độ Screen Space - Overlay), gồm máy trạng thái xoay rời rạc 3 mức và kiến trúc đổi vỏ hình ảnh (visual shell swap).</li>
+        </ul>
+
+        <!-- ═══ BẠN ĐIỀN: bỏ comment khi đã viết xong ═══
+
+        <h2>Vì sao làm như vậy</h2>
+        <ul>
+          <li>[ĐIỀN: vì sao cần chuẩn hóa "peak-hold" thay vì ánh xạ cố định? Lúc đầu gặp vấn đề gì với dữ liệu tay?]</li>
+          <li>[ĐIỀN: vì sao chọn máy trạng thái 3 mức cho vô-lăng thay vì xoay liên tục?]</li>
+          <li>[ĐIỀN: Object Pooling giúp được gì cho game đua xe? đo được khác biệt không?]</li>
+        </ul>
+
+        <h2>Làm việc nhóm</h2>
+        <p>[ĐIỀN: phối hợp thế nào với người làm module nhận diện; chuyện gì xảy ra khi mini-game dùng chung hệ thống điểm / mạng]</p>
+
+        <h2>Nếu làm lại</h2>
+        <p>[ĐIỀN: 2–3 điều bạn sẽ làm khác đi]</p>
+
+        -->
+
+        <h2>Phần tôi không làm</h2>
+        <p>
+          Để rõ ràng: phần hình ảnh / vẽ và bảng xếp hạng do bạn cùng nhóm đảm nhiệm. Đóng góp của tôi vào module nhận diện cử chỉ chính và UI chỉ ở mức một phần nhỏ, cơ bản.
+        </p>
+
+        <div class="cs-links">
+          <a href="https://github.com/nguyenlamgiabao/Portfolio/releases/download/lastest/HandyMaster.rar" target="_blank" rel="noopener" class="btn btn-primary">Tải bản demo ↗</a>
+          <a href="index.html#projects" class="btn btn-outline">← Các dự án khác</a>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p class="footer-copy">© 2026 Nguyễn Lâm Gia Bảo</p>
+      <p class="footer-note mono">Game Developer</p>
+    </div>
+  </footer>
+
+  <script>lucide.createIcons();</script>
+  <script src="script.js?v=08302026-2"></script>
+</body>
+</html>
