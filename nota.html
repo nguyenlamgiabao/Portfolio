@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NOTA — Case study · Gia Bảo</title>
+  <meta name="description"
+    content="NOTA là game rhythm adventure trên Unity. Đóng góp của Gia Bảo gồm gameplay, Free Play và backend ASP.NET Core." />
+  <link rel="icon" type="image/png" href="images/B.png" />
+  <script>
+    (function () {
+      try {
+        var stored = localStorage.getItem('theme-preference') || 'auto';
+        var dark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        document.documentElement.setAttribute('data-theme', stored === 'auto' ? (dark ? 'dark' : 'light') : stored);
+      } catch (e) { }
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet" />
+  <script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js"></script>
+  <link rel="stylesheet" href="style.css?v=10302026-3" />
+  <style>
+    .nota-gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+      gap: 1rem;
+      margin: 1rem 0 2rem;
+    }
+
+    .nota-gallery figure {
+      margin: 0;
+    }
+
+    .nota-gallery img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: contain;
+      background: #17202b;
+      border-radius: 8px;
+    }
+
+    .nota-gallery figcaption {
+      margin-top: .4rem;
+      font-size: .85rem;
+    }
+  </style>
+</head>
+
+<body>
+  <header class="navbar scrolled" id="navbar">
+    <nav class="nav-inner container">
+      <a href="index.html" class="nav-logo">Gia Bảo</a>
+      <ul class="nav-links">
+        <li><a href="index.html#projects">← Tất cả dự án</a></li>
+        <li><a href="index.html#contact">Liên hệ</a></li>
+      </ul>
+      <div class="nav-actions">
+        <div class="theme-toggle" role="group" aria-label="Chọn giao diện sáng / tối">
+          <button type="button" class="theme-btn" data-theme-choice="auto" aria-label="Tự động"><i
+              data-lucide="monitor"></i></button>
+          <button type="button" class="theme-btn" data-theme-choice="light" aria-label="Giao diện sáng"><i
+              data-lucide="sun"></i></button>
+          <button type="button" class="theme-btn" data-theme-choice="dark" aria-label="Giao diện tối"><i
+              data-lucide="moon"></i></button>
+        </div>
+      </div>
+    </nav>
+  </header>
+  <main class="cs-main">
+    <div class="container">
+      <a href="index.html#projects" class="cs-back">← Tất cả dự án</a>
+      <span class="section-label">Case study</span>
+      <h1 class="cs-title">NOTA</h1>
+      <p class="cs-lead">Rhythm adventure kết hợp cốt truyện, khám phá địa điểm và minigame. Tôi phát triển gameplay
+        trên Unity và đóng góp vào backend của dự án nhóm.</p>
+      <dl class="cs-meta">
+        <div>
+          <dt>Vai trò</dt>
+          <dd>Unity Gameplay Developer · Backend Contributor</dd>
+        </div>
+        <div>
+          <dt>Loại dự án</dt>
+          <dd>Game nhóm</dd>
+        </div>
+        <div>
+          <dt>Năm</dt>
+          <dd>2026</dd>
+        </div>
+        <div>
+          <dt>Công nghệ</dt>
+          <dd>Unity 6, C#, ASP.NET Core, EF Core, SQL Server, Git</dd>
+        </div>
+      </dl>
+      <figure class="cs-figure"><img src="images/Nota/fullrage_man10.png"
+          alt="Trận rhythm với hiệu ứng Rage trong NOTA" />
+        <figcaption>NOTA · Gameplay với hiệu ứng Rage</figcaption>
+      </figure>
+      <div class="cs-body">
+        <h2>Trải nghiệm chơi</h2>
+        <p>Người chơi theo chân Renji trong hành trình cùng câu lạc bộ âm nhạc. Story Mode nối các địa điểm, hội thoại,
+          trận rhythm và minigame. Free Play cho phép chọn bài nhạc để chơi lại.</p>
+        <h2>Gameplay trên Unity</h2>
+        <ul>
+          <li><strong>Chart và note:</strong> tái cấu trúc Chart Player và Note Spawner, tách Chart Stream, scheduler,
+            hit resolver, lifecycle và hold tracking để dễ mở rộng.</li>
+          <li><strong>Luật chơi:</strong> bổ sung swipe, trap, hopping note, sự kiện bố trí lane và Rage System. Phát
+            triển score, health và các phần hiển thị kết quả.</li>
+          <li><strong>Luồng chơi:</strong> xây dựng Level Bootstrap và Level Config, mở rộng tutorial, pause và các điểm
+            tích hợp trong màn chơi.</li>
+        </ul>
+        <h2>Free Play và nhiệm vụ</h2>
+        <p>Tôi phát triển các thành phần giao diện chọn bài, leaderboard và tích hợp dữ liệu tiến trình. Hệ thống quest
+          phía Unity gồm quản lý nhiệm vụ, hiển thị và nhận sự kiện hành động của người chơi.</p>
+        <h2>Backend</h2>
+        <ul>
+          <li><strong>Leaderboard:</strong> xây dựng controller và kết nối với giao diện Free Play.</li>
+          <li><strong>Quest và reward:</strong> phát triển API, dữ liệu nhiệm vụ, luân phiên nhiệm vụ ngày và phần
+            thưởng; mở rộng dữ liệu tiến trình người chơi.</li>
+          <li><strong>ZaloPay:</strong> phụ trách tích hợp thanh toán ZaloPay cho các gói tài nguyên trong game.</li>
+          <li><strong>SQL:</strong> viết và cập nhật script khởi tạo dữ liệu bài nhạc, nhiệm vụ và cấu hình Free Play.
+          </li>
+        </ul>
+        <h2>Thiết kế hệ thống</h2>
+        <p>Việc tách xử lý timeline, vòng đời note và nhận input giúp từng phần có thể được thay đổi độc lập khi thêm
+          luật chơi. Các sự kiện chart điều khiển thay đổi trong bài, còn dữ liệu cấu hình hỗ trợ tái sử dụng hệ thống
+          giữa các màn.</p>
+        <h2>Ảnh trong game</h2>
+        <div class="nota-gallery">
+          <figure><img src="images/Nota/GameplayShowing2.png" alt="Gameplay rhythm và đánh giá note" loading="lazy" />
+            <figcaption>Gameplay bấm nốt nhạc</figcaption>
+          </figure>
+          <figure><img src="images/Nota/GameplayShowing.png" alt="Bố cục trận rhythm với hai nhân vật" loading="lazy" />
+            <figcaption>Bố cục màn chơi với 2 nhân vật</figcaption>
+          </figure>
+          <figure><img src="images/Nota/GameplayShowing3.png" alt="Biểu diễn trên sân khấu" loading="lazy" />
+            <figcaption>Bố cục màn chơi ở các màn biểu diễn</figcaption>
+          </figure>
+          <figure><img src="images/Nota/FullRageBarShowing.png" alt="Thanh Rage khi đầy" loading="lazy" />
+            <figcaption>Thanh Rage khi đầy</figcaption>
+          </figure>
+          <figure><img src="images/Nota/man10.png" alt="Trận chơi MAN 10" loading="lazy" />
+            <figcaption>Bố cục màn chơi khi đạ combo ở các màn biểu diễn</figcaption>
+          </figure>
+          <figure><img src="images/Nota/freeplay.png" alt="Chọn bài và xem leaderboard trong Free Play"
+              loading="lazy" />
+            <figcaption>Chọn bài và xem leaderboard trong Free Play</figcaption>
+          </figure>
+          <figure><img src="images/Nota/LoginUI.png" alt="Màn hình bắt đầu" loading="lazy" />
+            <figcaption>Màn hình bắt đầu</figcaption>
+          </figure>
+          <figure><img src="images/Nota/Minigame_BurgurMaking.png" alt="Minigame làm burger" loading="lazy" />
+            <figcaption>Minigame làm burger</figcaption>
+          </figure>
+          <figure><img src="images/Nota/minigame_Drum.png" alt="Minigame trống" loading="lazy" />
+            <figcaption>Minigame trống</figcaption>
+          </figure>
+          <figure><img src="images/Nota/Minigame_SuperMarket.png" alt="Minigame thu ngân" loading="lazy" />
+            <figcaption>Minigame thu ngân</figcaption>
+          </figure>
+          <figure><img src="images/Nota/Minigame_TugOfWar.png" alt="Minigame kéo co" loading="lazy" />
+            <figcaption>Minigame kéo co</figcaption>
+          </figure>
+        </div>
+        <div class="cs-links"><a href="index.html#projects" class="btn btn-outline">← Các dự án khác</a></div>
+      </div>
+    </div>
+  </main>
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p class="footer-copy">© 2026 Nguyễn Lâm Gia Bảo</p>
+      <p class="footer-note mono">Game Developer</p>
+    </div>
+  </footer>
+  <script>if (window.lucide) lucide.createIcons();</script>
+  <script src="script.js?v=08302026-2"></script>
+</body>
+
+</html>
