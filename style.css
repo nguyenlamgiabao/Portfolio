@@ -1092,24 +1092,28 @@ html[data-theme="dark"] .section-label::after {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 36px;
-  height: 36px;
-  margin-top: -18px;
-  background: rgba(36, 34, 32, 0.72);
+  width: 30px;
+  height: 30px;
+  margin-top: -15px;
+  background: rgba(36, 34, 32, 0.42);
   backdrop-filter: blur(8px);
-  border: 1px solid rgba(255,255,255,0.18);
+  border: 1px solid rgba(255,255,255,0.12);
   border-radius: 50%;
-  color: #fff;
+  color: rgba(255,255,255,0.82);
   cursor: pointer;
-  transition: all 0.2s ease;
+  opacity: 0.72;
+  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease, opacity 0.2s ease;
 }
+.project-featured .project-image:hover .swiper-button-next,
+.project-featured .project-image:hover .swiper-button-prev { opacity: 1; }
 .project-featured .swiper-button-prev { left: 12px; }
 .project-featured .swiper-button-next { right: 12px; }
 
 .project-featured .swiper-button-next:hover,
 .project-featured .swiper-button-prev:hover {
-  background: var(--accent);
+  background: rgba(36, 34, 32, 0.78);
   border-color: var(--accent);
+  color: #fff;
 }
 
 /* Thu nhỏ icon mũi tên mặc định của Swiper */
@@ -1146,24 +1150,28 @@ html[data-theme="dark"] .section-label::after {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 28px;
-  height: 28px;
-  margin-top: -14px;
-  background: rgba(36, 34, 32, 0.72);
+  width: 26px;
+  height: 26px;
+  margin-top: -13px;
+  background: rgba(36, 34, 32, 0.42);
   backdrop-filter: blur(8px);
   border: 1px solid rgba(255,255,255,0.18);
   border-radius: 50%;
-  color: #fff;
+  color: rgba(255,255,255,0.82);
   cursor: pointer;
-  transition: all 0.2s ease;
+  opacity: 0.72;
+  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease, opacity 0.2s ease;
 }
+.project-card:not(.project-featured) .project-image:hover .swiper-button-next,
+.project-card:not(.project-featured) .project-image:hover .swiper-button-prev { opacity: 1; }
 .project-card:not(.project-featured) .swiper-button-prev { left: 8px; }
 .project-card:not(.project-featured) .swiper-button-next { right: 8px; }
 
 .project-card:not(.project-featured) .swiper-button-next:hover,
 .project-card:not(.project-featured) .swiper-button-prev:hover {
-  background: var(--accent);
+  background: rgba(36, 34, 32, 0.78);
   border-color: var(--accent);
+  color: #fff;
 }
 
 .project-card:not(.project-featured) .swiper-button-next::after,
