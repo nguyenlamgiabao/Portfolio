@@ -1086,15 +1086,25 @@ html[data-theme="dark"] .section-label::after {
 /* Navigation buttons */
 .project-featured .swiper-button-next,
 .project-featured .swiper-button-prev {
+  position: absolute;
+  top: 50%;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   width: 36px;
   height: 36px;
+  margin-top: -18px;
   background: rgba(36, 34, 32, 0.72);
   backdrop-filter: blur(8px);
   border: 1px solid rgba(255,255,255,0.18);
   border-radius: 50%;
   color: #fff;
+  cursor: pointer;
   transition: all 0.2s ease;
 }
+.project-featured .swiper-button-prev { left: 12px; }
+.project-featured .swiper-button-next { right: 12px; }
 
 .project-featured .swiper-button-next:hover,
 .project-featured .swiper-button-prev:hover {
@@ -1105,9 +1115,13 @@ html[data-theme="dark"] .section-label::after {
 /* Thu nhỏ icon mũi tên mặc định của Swiper */
 .project-featured .swiper-button-next::after,
 .project-featured .swiper-button-prev::after {
-  font-size: 12px;
+  font-family: Arial, sans-serif;
+  font-size: 25px;
+  line-height: 1;
   font-weight: 700;
 }
+.project-featured .swiper-button-prev::after { content: "‹"; }
+.project-featured .swiper-button-next::after { content: "›"; }
 
 /* ───────────────────────────────────────
    SWIPER — Non-featured Cards
@@ -1126,15 +1140,25 @@ html[data-theme="dark"] .section-label::after {
 
 .project-card:not(.project-featured) .swiper-button-next,
 .project-card:not(.project-featured) .swiper-button-prev {
+  position: absolute;
+  top: 50%;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   width: 28px;
   height: 28px;
+  margin-top: -14px;
   background: rgba(36, 34, 32, 0.72);
   backdrop-filter: blur(8px);
   border: 1px solid rgba(255,255,255,0.18);
   border-radius: 50%;
   color: #fff;
+  cursor: pointer;
   transition: all 0.2s ease;
 }
+.project-card:not(.project-featured) .swiper-button-prev { left: 8px; }
+.project-card:not(.project-featured) .swiper-button-next { right: 8px; }
 
 .project-card:not(.project-featured) .swiper-button-next:hover,
 .project-card:not(.project-featured) .swiper-button-prev:hover {
@@ -1144,9 +1168,13 @@ html[data-theme="dark"] .section-label::after {
 
 .project-card:not(.project-featured) .swiper-button-next::after,
 .project-card:not(.project-featured) .swiper-button-prev::after {
-  font-size: 10px;
+  font-family: Arial, sans-serif;
+  font-size: 20px;
+  line-height: 1;
   font-weight: 700;
 }
+.project-card:not(.project-featured) .swiper-button-prev::after { content: "‹"; }
+.project-card:not(.project-featured) .swiper-button-next::after { content: "›"; }
 
 /* ───────────────────────────────────────
    16. KEYBOARD FOCUS
