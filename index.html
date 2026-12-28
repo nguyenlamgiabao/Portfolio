@@ -864,11 +864,28 @@
 
   <!-- Initialize Swiper -->
   <script>
-    var swiper = new Swiper(".mySwiper", {
-      navigation: {
-        nextEl: ".swiper-button-next",
-        prevEl: ".swiper-button-prev",
-      },
+    document.querySelectorAll(".mySwiper").forEach(function (carousel) {
+      var wrapper = carousel.querySelector(".swiper-wrapper");
+      var slides = carousel.querySelectorAll(".swiper-slide");
+      var next = carousel.querySelector(".swiper-button-next");
+      var prev = carousel.querySelector(".swiper-button-prev");
+
+      if (window.Swiper) {
+        new Swiper(carousel, {
+          navigation: { nextEl: next, prevEl: prev },
+        });
+        return;
+      }
+
+      var activeSlide = 0;
+      function showSlide(index) {
+        activeSlide = (index + slides.length) % slides.length;
+        wrapper.style.transform = "translateX(-" + (activeSlide * 100) + "%)";
+      }
+      wrapper.style.transition = "transform 300ms ease";
+      if (next) next.addEventListener("click", function () { showSlide(activeSlide + 1); });
+      if (prev) prev.addEventListener("click", function () { showSlide(activeSlide - 1); });
+      showSlide(0);
     });
   </script>
 </body>
